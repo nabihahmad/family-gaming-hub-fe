@@ -22,6 +22,7 @@ import { Confetti, HostLobbyButton, type GameProps } from "../common";
 import { RoleBack, RoleFace } from "./RoleCard";
 import { NightPrompt } from "./NightPrompt";
 import { cn } from "@/lib/utils";
+import { VillageIdiotSeatingDialog } from "./VillageIdiotSeatingDialog";
 
 function Countdown({ endsAt }: { endsAt: number }) {
   const [now, setNow] = useState(() => Date.now());
@@ -159,6 +160,10 @@ export function Werewolves({
               })}
             </div>
           )}
+        {(view.phase === "day" || view.phase === "vote") &&
+          availableRoles.some(({ role }) => role === "villageidiot") && (
+            <VillageIdiotSeatingDialog players={room.players} />
+          )}
         {view.phase === "role_reveal" && view.myRole && (
           <>
             <h2 className="text-xl font-semibold text-muted-foreground">
@@ -193,7 +198,9 @@ export function Werewolves({
               myRole={view.myRole}
               players={room.players}
               meId={meId}
-              onSubmit={(targets) => sendEvent("night_action", { targets })}
+              onSubmit={(targets, direction) =>
+                sendEvent("night_action", { targets, ...(direction ? { direction } : {}) })
+              }
             />
           ) : (
             <motion.div

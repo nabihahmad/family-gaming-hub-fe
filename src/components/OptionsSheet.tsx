@@ -10,7 +10,8 @@ import { DEFAULT_ROLES, GAME_META } from "./gameMeta";
 import { cn } from "@/lib/utils";
 
 const MIN_PACK_CARDS: Record<GameId, number> = { codenames: 25, imposter: 1, werewolves: 0 };
-const isWerewolfVariant = (role: string) => role === "werewolf" || role === "dreamwerewolf";
+const isWolfTeamRole = (role: string) =>
+  role === "werewolf" || role === "dreamwerewolf" || role === "alphawolf" || role === "mysticwolf";
 
 export function OptionsSheet({ game, playerCount, onClose, onStart }: { game: GameId; playerCount: number; onClose: () => void; onStart: (o: GameOptions) => void }) {
   const { t, i18n } = useTranslation();
@@ -41,15 +42,16 @@ export function OptionsSheet({ game, playerCount, onClose, onStart }: { game: Ga
 
   const toggle = (id: string) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
   const roleCount = (r: string) => roles.filter((x) => x === r).length;
+  const wolfCount = rolesForGame.filter(isWolfTeamRole).length;
   const cycleRole = (r: string) => {
     const max = r === "werewolf" || r === "mason" ? 2 : r === "villager" ? 3 : 1;
     setRoles((rs) => {
       const count = rs.filter((role) => role === r).length;
       if (count >= max) return rs.filter((role) => role !== r);
 
-      if (isWerewolfVariant(r)) {
-        const totalWerewolves = rs.filter(isWerewolfVariant).length;
-        if (r === "dreamwerewolf" && totalWerewolves === 2) {
+      if (isWolfTeamRole(r)) {
+        const totalWolves = rs.filter(isWolfTeamRole).length;
+        if (r === "dreamwerewolf" && totalWolves === 2) {
           const regularWerewolfIndex = rs.lastIndexOf("werewolf");
           if (regularWerewolfIndex >= 0) {
             return rs.map((role, index) =>
@@ -57,7 +59,8 @@ export function OptionsSheet({ game, playerCount, onClose, onStart }: { game: Ga
             );
           }
         }
-        if (totalWerewolves >= 2) return rs;
+        const maxWolves = playerCount >= 8 ? requiredRoles : 2;
+        if (totalWolves >= maxWolves) return rs;
       }
 
       return rs.length < requiredRoles ? [...rs, r] : rs;
@@ -66,7 +69,8 @@ export function OptionsSheet({ game, playerCount, onClose, onStart }: { game: Ga
 
   const canStart = playerCount >= m.min && playerCount <= m.max && (game === "werewolves"
     ? rolesForGame.length === requiredRoles &&
-      rolesForGame.filter(isWerewolfVariant).length === 2
+      wolfCount >= 2 &&
+      (playerCount >= 8 || wolfCount === 2)
     : selected.length > 0 && (game !== "imposter" || imposters <= maxImposters));
 
   useEffect(() => {

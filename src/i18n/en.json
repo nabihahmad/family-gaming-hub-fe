@@ -79,7 +79,7 @@
     "cards": "{{count}} cards",
     "imposters": "Imposters",
     "roles": "Roles in play",
-    "werewolfVariantHint": "The game needs exactly two Werewolf cards. Dream Werewolf counts; Minion does not.",
+    "werewolfVariantHint": "Include at least two wolf roles. With 8+ players, you can include three or more. Minion does not count.",
     "nightDiscoveries": "Show night discoveries",
     "nightDiscoveriesHint": "Let each player privately reveal their discoveries during the day and vote.",
     "start": "Start game",
@@ -144,6 +144,15 @@
     "closeEyes": "Close your eyes",
     "yourTurn": "Your turn",
     "center": "Center {{n}}",
+    "seatingGuide": "Seating guide",
+    "seatingGuideTitle": "Possible Village Idiot card shifts",
+    "seatingGuideDescription": "Names follow room order clockwise. The arrows show both possible directions, not which direction was chosen.",
+    "seatingGuideExceptions": "The Village Idiot's own card, center cards, and any Sentinel-shielded card stay put. Other eligible cards rotate past excluded seats.",
+    "seatingOrder": "Player seating order",
+    "seatPosition": "Seat {{number}}: {{name}}",
+    "cardFlow": "Card flow",
+    "shiftLeft": "Shift cards left (counterclockwise)",
+    "shiftRight": "Shift cards right (clockwise)",
     "day": "Day — discuss!",
     "vote": "Vote",
     "voteHint": "Tap who you think is a werewolf",
@@ -171,6 +180,10 @@
       "witchPeek": "You may peek at one center card. If you do, you must exchange it with any player, including yourself. Confirm with none selected to skip.",
       "witchExchange": "Choose any player, including yourself, to exchange with the revealed center card.",
       "witchDone": "Your Witch action is complete.",
+      "villageidiot": "Choose a direction to shift eligible player cards. Left is counterclockwise in the seating guide; right is clockwise.",
+      "villageidiotDone": "Your shift is complete. Keep your eyes closed until day.",
+      "alphawolf": "Exchange your separate Werewolf card with another player's card. Do not look at either card; you cannot choose yourself or another wolf.",
+      "mysticwolf": "Look at one other player's card.",
       "troublemaker": "Pick two other players to swap.",
       "drunk": "Pick a center card to swap with.",
       "insomniac": "This is your final role.",
@@ -212,9 +225,21 @@
       "name": "Witch",
       "description": "You may peek at one center card. If you do, exchange it with any player, including yourself."
     },
+    "alphawolf": {
+      "name": "Alpha Wolf",
+      "description": "Exchange your separate Werewolf card with another player's card without looking at either card."
+    },
+    "mysticwolf": {
+      "name": "Mystic Wolf",
+      "description": "Wake with the Werewolves, then look at one other player's card."
+    },
     "troublemaker": {
       "name": "Troublemaker",
       "description": "Swap two other players' cards."
+    },
+    "villageidiot": {
+      "name": "Village Idiot",
+      "description": "Blindly shift the eligible player cards one seat left or right. Your own, shielded, and center cards stay put."
     },
     "drunk": {
       "name": "Drunk",

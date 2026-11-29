@@ -76,7 +76,10 @@ export const ROLE_IDS = [
   "seer",
   "robber",
   "witch",
+  "alphawolf",
+  "mysticwolf",
   "troublemaker",
+  "villageidiot",
   "drunk",
   "insomniac",
   "villager",
@@ -95,6 +98,7 @@ export interface WerewolvesPrompt {
     center?: number | undefined;
     min?: number | undefined;
     max?: number | undefined;
+    directions?: ("left" | "right")[] | undefined;
   };
   reveal?: { target: string; role: string }[] | undefined;
   result?: { target: string; role: string }[] | undefined;

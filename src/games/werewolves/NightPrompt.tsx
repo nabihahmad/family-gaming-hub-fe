@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const DEFAULT_MAX: Record<string, number> = { sentinel: 1, seer: 2, troublemaker: 2, robber: 1, witch: 1, drunk: 1, doppelganger: 1, werewolf: 1 };
 
 export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
-  prompt: WerewolvesPrompt; myRole?: string | undefined; players: Player[]; meId: string | null; onSubmit: (targets: string[]) => void;
+  prompt: WerewolvesPrompt; myRole?: string | undefined; players: Player[]; meId: string | null; onSubmit: (targets: string[], direction?: "left" | "right") => void;
 }) {
   const { t, i18n } = useTranslation();
   const [sel, setSel] = useState<string[]>([]);
@@ -20,6 +20,7 @@ export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
   const max = opts?.max ?? DEFAULT_MAX[prompt.kind] ?? 1;
   const min = opts?.min ?? 1;
   const witchExchange = prompt.kind === "witch" && prompt.step === "exchange";
+  const directions = opts?.directions ?? [];
   const isCenter = (s: string) => s.startsWith("center-");
   const toggle = (id: string) => setSel((s) => {
     if (s.includes(id)) return s.filter((x) => x !== id);
@@ -30,17 +31,19 @@ export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
   });
   const resultFor = (id: string) =>
     prompt.reveal?.find((r) => r.target === id)?.role ?? prompt.result?.find((r) => r.target === id)?.role;
-  const hasChoices = selectablePlayers.length + centers.length > 0;
+  const hasChoices = selectablePlayers.length + centers.length + directions.length > 0;
   const promptKey =
-    prompt.kind === "witch"
-      ? prompt.step === "exchange"
-        ? "witchExchange"
-        : prompt.step === "done"
-          ? "witchDone"
-          : "witchPeek"
-      : i18n.exists(`werewolves.prompt.${prompt.kind}`)
-        ? prompt.kind
-        : "generic";
+    prompt.kind === "villageidiot" && prompt.step === "done"
+      ? "villageidiotDone"
+      : prompt.kind === "witch"
+        ? prompt.step === "exchange"
+          ? "witchExchange"
+          : prompt.step === "done"
+            ? "witchDone"
+            : "witchPeek"
+        : i18n.exists(`werewolves.prompt.${prompt.kind}`)
+          ? prompt.kind
+          : "generic";
 
   return (
     <div className="flex flex-col items-center gap-5">
@@ -51,6 +54,21 @@ export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
         <ul className="flex flex-wrap justify-center gap-2">
           {prompt.info.map((id) => <li key={id} className="rounded-full bg-card px-3 py-1 font-semibold"><bdi>{players.find((p) => p.id === id)?.name ?? id}</bdi></li>)}
         </ul>
+      )}
+      {directions.length > 0 && !prompt.result && (
+        <div className="grid w-full grid-cols-2 gap-3">
+          {directions.map((direction) => (
+            <Button
+              key={direction}
+              variant="moon"
+              size="touch"
+              className="h-auto min-h-12 whitespace-normal px-2 py-2 text-xs leading-tight"
+              onClick={() => onSubmit([], direction)}
+            >
+              {t(`werewolves.${direction === "left" ? "shiftLeft" : "shiftRight"}`)}
+            </Button>
+          ))}
+        </div>
       )}
       {selectablePlayers.length > 0 && (
         <div className="grid w-full grid-cols-3 gap-2">
@@ -89,7 +107,7 @@ export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
           })}
         </div>
       )}
-      {!prompt.result && hasChoices && (
+      {!prompt.result && hasChoices && directions.length === 0 && (
         <Button variant="moon" size="xl" disabled={sel.length < min} onClick={() => onSubmit(sel)}>{t("common.confirm")}</Button>
       )}
       {!prompt.result && !hasChoices && <Button variant="moon" size="xl" onClick={() => onSubmit([])}>{t("werewolves.gotIt")}</Button>}
