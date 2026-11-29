@@ -7,7 +7,7 @@ import type { Player, WerewolvesPrompt } from "@/lib/protocol";
 import { RoleBack, RoleFace } from "./RoleCard";
 import { cn } from "@/lib/utils";
 
-const DEFAULT_MAX: Record<string, number> = { seer: 2, troublemaker: 2, robber: 1, drunk: 1, doppelganger: 1, werewolf: 1 };
+const DEFAULT_MAX: Record<string, number> = { sentinel: 1, seer: 2, troublemaker: 2, robber: 1, witch: 1, drunk: 1, doppelganger: 1, werewolf: 1 };
 
 export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
   prompt: WerewolvesPrompt; myRole?: string | undefined; players: Player[]; meId: string | null; onSubmit: (targets: string[]) => void;
@@ -19,6 +19,7 @@ export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
   const centers = Array.from({ length: opts?.center ?? 0 }, (_, i) => `center-${i}`);
   const max = opts?.max ?? DEFAULT_MAX[prompt.kind] ?? 1;
   const min = opts?.min ?? 1;
+  const witchExchange = prompt.kind === "witch" && prompt.step === "exchange";
   const isCenter = (s: string) => s.startsWith("center-");
   const toggle = (id: string) => setSel((s) => {
     if (s.includes(id)) return s.filter((x) => x !== id);
@@ -27,9 +28,19 @@ export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
     const limit = prompt.kind === "seer" && !isCenter(id) ? 1 : max;
     return [...base, id].slice(-limit);
   });
-  const resultFor = (id: string) => prompt.result?.find((r) => r.target === id)?.role;
+  const resultFor = (id: string) =>
+    prompt.reveal?.find((r) => r.target === id)?.role ?? prompt.result?.find((r) => r.target === id)?.role;
   const hasChoices = selectablePlayers.length + centers.length > 0;
-  const promptKey = i18n.exists(`werewolves.prompt.${prompt.kind}`) ? prompt.kind : "generic";
+  const promptKey =
+    prompt.kind === "witch"
+      ? prompt.step === "exchange"
+        ? "witchExchange"
+        : prompt.step === "done"
+          ? "witchDone"
+          : "witchPeek"
+      : i18n.exists(`werewolves.prompt.${prompt.kind}`)
+        ? prompt.kind
+        : "generic";
 
   return (
     <div className="flex flex-col items-center gap-5">
@@ -45,6 +56,8 @@ export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
         <div className="grid w-full grid-cols-3 gap-2">
           {selectablePlayers.filter((p) =>
             p.id !== meId ||
+            prompt.kind === "sentinel" ||
+            witchExchange ||
             prompt.kind === "insomniac" ||
             prompt.result?.some((result) => result.target === p.id),
           ).map((p) => {
@@ -64,7 +77,12 @@ export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
           {centers.map((c, i) => {
             const r = resultFor(c);
             return (
-              <button key={c} disabled={!!prompt.result} onClick={() => toggle(c)} className={cn("h-28 w-20 rounded-3xl transition", sel.includes(c) && "ring-4 ring-moon")}>
+              <button
+                key={c}
+                disabled={!!prompt.result || witchExchange || prompt.step === "done"}
+                onClick={() => toggle(c)}
+                className={cn("h-28 w-20 rounded-3xl transition", sel.includes(c) && "ring-4 ring-moon")}
+              >
                 <FlipCard flipped={!!r} className="h-full w-full" front={<RoleBack label={t("werewolves.center", { n: i + 1 })} />} back={r ? <RoleFace role={r} compact /> : null} />
               </button>
             );

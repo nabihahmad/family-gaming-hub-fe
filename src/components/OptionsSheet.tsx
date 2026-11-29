@@ -10,6 +10,7 @@ import { DEFAULT_ROLES, GAME_META } from "./gameMeta";
 import { cn } from "@/lib/utils";
 
 const MIN_PACK_CARDS: Record<GameId, number> = { codenames: 25, imposter: 1, werewolves: 0 };
+const isWerewolfVariant = (role: string) => role === "werewolf" || role === "dreamwerewolf";
 
 export function OptionsSheet({ game, playerCount, onClose, onStart }: { game: GameId; playerCount: number; onClose: () => void; onStart: (o: GameOptions) => void }) {
   const { t, i18n } = useTranslation();
@@ -42,12 +43,30 @@ export function OptionsSheet({ game, playerCount, onClose, onStart }: { game: Ga
   const roleCount = (r: string) => roles.filter((x) => x === r).length;
   const cycleRole = (r: string) => {
     const max = r === "werewolf" || r === "mason" ? 2 : r === "villager" ? 3 : 1;
-    const c = roleCount(r);
-    setRoles((rs) => (c >= max ? rs.filter((x) => x !== r) : rs.length < requiredRoles ? [...rs, r] : rs));
+    setRoles((rs) => {
+      const count = rs.filter((role) => role === r).length;
+      if (count >= max) return rs.filter((role) => role !== r);
+
+      if (isWerewolfVariant(r)) {
+        const totalWerewolves = rs.filter(isWerewolfVariant).length;
+        if (r === "dreamwerewolf" && totalWerewolves === 2) {
+          const regularWerewolfIndex = rs.lastIndexOf("werewolf");
+          if (regularWerewolfIndex >= 0) {
+            return rs.map((role, index) =>
+              index === regularWerewolfIndex ? "dreamwerewolf" : role,
+            );
+          }
+        }
+        if (totalWerewolves >= 2) return rs;
+      }
+
+      return rs.length < requiredRoles ? [...rs, r] : rs;
+    });
   };
 
   const canStart = playerCount >= m.min && playerCount <= m.max && (game === "werewolves"
-    ? rolesForGame.length === requiredRoles && roles.some((r) => r === "werewolf" || r === "minion")
+    ? rolesForGame.length === requiredRoles &&
+      rolesForGame.filter(isWerewolfVariant).length === 2
     : selected.length > 0 && (game !== "imposter" || imposters <= maxImposters));
 
   useEffect(() => {
@@ -124,6 +143,9 @@ export function OptionsSheet({ game, playerCount, onClose, onStart }: { game: Ga
           {game === "werewolves" && (
             <section>
               <h3 className="mb-2 text-sm font-semibold text-muted-foreground">{t("options.roles")} · {rolesForGame.length}</h3>
+              <p className="mb-2 text-sm text-muted-foreground">
+                {t("options.werewolfVariantHint")}
+              </p>
               <div className="grid grid-cols-3 gap-2">
                 {ROLE_IDS.map((r) => {
                   const c = rolesForGame.filter((role) => role === r).length;

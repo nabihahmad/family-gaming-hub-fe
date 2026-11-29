@@ -79,6 +79,7 @@
     "cards": "{{count}} cards",
     "imposters": "Imposters",
     "roles": "Roles in play",
+    "werewolfVariantHint": "The game needs exactly two Werewolf cards. Dream Werewolf counts; Minion does not.",
     "nightDiscoveries": "Show night discoveries",
     "nightDiscoveriesHint": "Let each player privately reveal their discoveries during the day and vote.",
     "start": "Start game",
@@ -148,6 +149,11 @@
     "voteHint": "Tap who you think is a werewolf",
     "voted": "{{voted}} / {{total}} voted",
     "result": "Results",
+    "voteSummary": "Vote summary",
+    "voter": "Player",
+    "votedFor": "Voted for",
+    "noVote": "Did not vote",
+    "bodyguardProtected": "Protected by the Bodyguard's vote",
     "won": "Winner(s): {{team}}",
     "nextGame": "Next game",
     "startVote": "End discussion and start vote",
@@ -156,11 +162,15 @@
     "noNightResults": "You made no discoveries during the night.",
     "winnerSeparator": " and ",
     "prompt": {
+      "sentinel": "Place your protection token on a player's card. No one can reveal or change that card this night.",
       "werewolf": "These are the other werewolves. If you're alone, choose one of the three center cards.",
       "minion": "These are the werewolves.",
       "mason": "This is the other mason.",
       "seer": "Look at one player's card, or two center cards.",
       "robber": "Pick a player to swap with.",
+      "witchPeek": "You may peek at one center card. If you do, you must exchange it with any player, including yourself. Confirm with none selected to skip.",
+      "witchExchange": "Choose any player, including yourself, to exchange with the revealed center card.",
+      "witchDone": "Your Witch action is complete.",
       "troublemaker": "Pick two other players to swap.",
       "drunk": "Pick a center card to swap with.",
       "insomniac": "This is your final role.",
@@ -169,6 +179,10 @@
     }
   },
   "roles": {
+    "sentinel": {
+      "name": "Sentinel",
+      "description": "Place a token on a player's card. No one can reveal or change it this night."
+    },
     "doppelganger": {
       "name": "Doppelgänger",
       "description": "Copy another player's role."
@@ -176,6 +190,10 @@
     "werewolf": {
       "name": "Werewolf",
       "description": "Find the other wolves. Stay hidden."
+    },
+    "dreamwerewolf": {
+      "name": "Dream Werewolf",
+      "description": "Stay asleep during the Werewolf phase. The other wolves know you are on their team."
     },
     "minion": {
       "name": "Minion",
@@ -189,6 +207,10 @@
     "robber": {
       "name": "Robber",
       "description": "Swap with a player and see your new role."
+    },
+    "witch": {
+      "name": "Witch",
+      "description": "You may peek at one center card. If you do, exchange it with any player, including yourself."
     },
     "troublemaker": {
       "name": "Troublemaker",
@@ -209,6 +231,10 @@
     "hunter": {
       "name": "Hunter",
       "description": "If you die, whoever you voted for dies too."
+    },
+    "bodyguard": {
+      "name": "Bodyguard",
+      "description": "The player you vote for cannot be eliminated; the next most-voted player is eliminated instead."
     },
     "tanner": {
       "name": "Tanner",

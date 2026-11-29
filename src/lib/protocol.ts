@@ -67,17 +67,21 @@ export interface ImposterView {
 }
 
 export const ROLE_IDS = [
+  "sentinel",
   "doppelganger",
   "werewolf",
+  "dreamwerewolf",
   "minion",
   "mason",
   "seer",
   "robber",
+  "witch",
   "troublemaker",
   "drunk",
   "insomniac",
   "villager",
   "hunter",
+  "bodyguard",
   "tanner",
 ] as const;
 export type RoleId = (typeof ROLE_IDS)[number];
@@ -85,12 +89,14 @@ export type RoleId = (typeof ROLE_IDS)[number];
 /** Provisional: the backend will finalize this type. Every field is optional on purpose. */
 export interface WerewolvesPrompt {
   kind: string;
+  step?: "peek" | "exchange" | "done" | undefined;
   options?: {
     players?: string[] | undefined;
     center?: number | undefined;
     min?: number | undefined;
     max?: number | undefined;
   };
+  reveal?: { target: string; role: string }[] | undefined;
   result?: { target: string; role: string }[] | undefined;
   info?: string[] | undefined;
 }
@@ -115,6 +121,7 @@ export interface WerewolvesView {
     votes?: Record<string, string> | undefined;
     dead: string[];
     winners: string[];
+    protectedTarget?: string | undefined;
   };
 }
 

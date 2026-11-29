@@ -1,8 +1,16 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { Moon, Sun } from "lucide-react";
+import { Moon, ShieldCheck, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { HoldReveal } from "@/components/HoldReveal";
 import { FlipCard } from "@/components/FlipCard";
 import type {
@@ -180,6 +188,7 @@ export function Werewolves({
         {view.phase === "night" &&
           (view.prompt ? (
             <NightPrompt
+              key={`${view.prompt.kind}:${view.prompt.step ?? ""}`}
               prompt={view.prompt}
               myRole={view.myRole}
               players={room.players}
@@ -304,6 +313,70 @@ export function Werewolves({
                 );
               })}
             </div>
+            <section className="w-full rounded-2xl bg-card p-4">
+              <h3 className="mb-3 text-center text-lg font-semibold">
+                {t("werewolves.voteSummary")}
+              </h3>
+              <Table aria-label={t("werewolves.voteSummary")}>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="text-start">
+                      {t("werewolves.voter")}
+                    </TableHead>
+                    <TableHead className="text-start">
+                      {t("werewolves.votedFor")}
+                    </TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {room.players.map((player) => {
+                    const targetId = view.result!.votes?.[player.id];
+                    const targetName = room.players.find(
+                      (candidate) => candidate.id === targetId,
+                    )?.name;
+                    const isProtected =
+                      targetId !== undefined &&
+                      targetId === view.result!.protectedTarget;
+                    return (
+                      <TableRow key={player.id}>
+                        <TableCell>
+                          <bdi>{player.name}</bdi>
+                        </TableCell>
+                        <TableCell>
+                          {targetId ? (
+                            <span className="inline-flex items-center gap-2">
+                              <bdi>{targetName ?? targetId}</bdi>
+                              {isProtected && (
+                                <ShieldCheck
+                                  className="h-4 w-4 shrink-0 text-moon"
+                                  aria-label={t(
+                                    "werewolves.bodyguardProtected",
+                                  )}
+                                  title={t("werewolves.bodyguardProtected")}
+                                />
+                              )}
+                            </span>
+                          ) : (
+                            <span className="text-muted-foreground">
+                              {t("werewolves.noVote")}
+                            </span>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+              {view.result.protectedTarget && (
+                <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs text-muted-foreground">
+                  <ShieldCheck
+                    className="h-4 w-4 shrink-0 text-moon"
+                    aria-hidden="true"
+                  />
+                  {t("werewolves.bodyguardProtected")}
+                </p>
+              )}
+            </section>
             {view.result.winners.length > 0 && (
               <>
                 <Confetti />
