@@ -6,6 +6,28 @@
     "join": "Join",
     "or": "or join a friend"
   },
+  "scores": {
+    "title": "Player rankings",
+    "back": "Back to games",
+    "decisionPrompt": "Record this game's result in the rankings?",
+    "record": "Record score",
+    "ignore": "Ignore score",
+    "waitingForAdmin": "Waiting for the admin to choose whether to record this result.",
+    "recorded": "This game's score was recorded.",
+    "ignored": "The admin chose not to record this game's score.",
+    "gameFilter": "Game",
+    "allGames": "All scored games",
+    "sideFilter": "Werewolves side",
+    "allSides": "All sides",
+    "rank": "Rank",
+    "player": "Player",
+    "wins": "Wins",
+    "losses": "Losses",
+    "gamesPlayed": "Games",
+    "loading": "Loading rankings…",
+    "loadFailed": "Could not load rankings. Check your connection and sign-in, then retry.",
+    "empty": "No scored games yet."
+  },
   "auth": {
     "adminLogin": "Admin login",
     "guestAccess": "Guest access",
@@ -273,6 +295,10 @@
   },
   "errors": {
     "not_host": "Only the host can do that.",
-    "not_enough_players": "Not enough players."
+    "not_enough_players": "Not enough players.",
+    "SCORE_DECISION_REQUIRED": "Record or ignore this score before continuing.",
+    "SCORE_NOT_AVAILABLE": "There is no completed score to decide.",
+    "SCORE_ALREADY_DECIDED": "This score has already been decided.",
+    "SCORE_SAVE_FAILED": "The score could not be saved. Please try again."
   }
 }

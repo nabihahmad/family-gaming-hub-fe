@@ -22,6 +22,7 @@ export interface RoomState {
   phase: "lobby" | "playing";
   game?: GameId | undefined;
   options?: GameOptions | undefined;
+  scoreStatus?: "pending" | "recorded" | "ignored" | undefined;
   players: Player[];
 }
 

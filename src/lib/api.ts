@@ -16,6 +16,17 @@ export interface AccessSession {
   accessCode?: string;
 }
 
+export type ScoredGameId = "codenames" | "werewolves";
+export type ScoredSide = "red" | "blue" | "village" | "werewolves" | "tanner";
+
+export interface LeaderboardEntry {
+  rank: number;
+  username: string;
+  wins: number;
+  losses: number;
+  gamesPlayed: number;
+}
+
 async function req<T>(
   path: string,
   init?: RequestInit,
@@ -80,6 +91,14 @@ export const api = {
     ),
   packs: (game: GameId, lang: Lang) =>
     req<Pack[]>(`/api/packs?game=${game}&lang=${lang}`),
+  leaderboard: (game?: ScoredGameId, side?: ScoredSide) => {
+    const query = new URLSearchParams();
+    if (game) query.set("game", game);
+    if (side) query.set("side", side);
+    const queryString = query.toString();
+    const suffix = queryString ? `?${queryString}` : "";
+    return req<LeaderboardEntry[]>(`/api/scores/leaderboard${suffix}`);
+  },
 };
 
 /** Retry while the backend is waking up. Calls onWarming(true) once the first attempt fails. */

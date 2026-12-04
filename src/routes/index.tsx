@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Copy, Grid3x3, LogOut, Moon, VenetianMask } from "lucide-react";
@@ -370,6 +370,14 @@ function Landing() {
                 </Button>
               </div>
             </form>
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              asChild
+            >
+              <Link to="/scores">{t("scores.title")}</Link>
+            </Button>
             <Button
               type="button"
               variant="ghost"

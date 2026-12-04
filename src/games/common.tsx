@@ -6,10 +6,70 @@ export interface GameProps<V> { view: V; sendEvent: SendEvent; room: RoomState; 
 
 export const playerName = (players: Player[], id?: string) => players.find((p) => p.id === id)?.name ?? "?";
 
-export function HostLobbyButton({ isHost, onClick, label }: { isHost: boolean; onClick: () => void; label?: string }) {
+export function HostLobbyButton({
+  isHost,
+  onClick,
+  label,
+  disabled = false,
+}: {
+  isHost: boolean;
+  onClick: () => void;
+  label?: string;
+  disabled?: boolean;
+}) {
   const { t } = useTranslation();
   if (!isHost) return <p className="text-center text-muted-foreground">{t("common.waitingHost")}</p>;
-  return <Button variant="outline" size="touch" onClick={onClick}>{label ?? t("common.backToLobby")}</Button>;
+  return (
+    <Button variant="outline" size="touch" onClick={onClick} disabled={disabled}>
+      {label ?? t("common.backToLobby")}
+    </Button>
+  );
+}
+
+export function ScoreDecision({
+  status,
+  isHost,
+  sendEvent,
+}: {
+  status: RoomState["scoreStatus"];
+  isHost: boolean;
+  sendEvent: SendEvent;
+}) {
+  const { t } = useTranslation();
+  if (!status) return null;
+  if (status === "pending") {
+    return (
+      <section
+        aria-live="polite"
+        className="w-full rounded-2xl border bg-card p-4 text-center"
+      >
+        <p className="font-semibold">{t("scores.decisionPrompt")}</p>
+        {isHost ? (
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            <Button size="touch" onClick={() => sendEvent("record_score")}>
+              {t("scores.record")}
+            </Button>
+            <Button
+              variant="outline"
+              size="touch"
+              onClick={() => sendEvent("ignore_score")}
+            >
+              {t("scores.ignore")}
+            </Button>
+          </div>
+        ) : (
+          <p className="mt-2 text-sm text-muted-foreground">
+            {t("scores.waitingForAdmin")}
+          </p>
+        )}
+      </section>
+    );
+  }
+  return (
+    <p aria-live="polite" className="text-center text-sm text-muted-foreground">
+      {t(status === "recorded" ? "scores.recorded" : "scores.ignored")}
+    </p>
+  );
 }
 
 export function Confetti() {

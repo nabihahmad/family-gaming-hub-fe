@@ -18,7 +18,12 @@ import type {
   WerewolvesPrivateResult,
   WerewolvesView,
 } from "@/lib/protocol";
-import { Confetti, HostLobbyButton, type GameProps } from "../common";
+import {
+  Confetti,
+  HostLobbyButton,
+  ScoreDecision,
+  type GameProps,
+} from "../common";
 import { RoleBack, RoleFace } from "./RoleCard";
 import { NightPrompt } from "./NightPrompt";
 import { cn } from "@/lib/utils";
@@ -403,16 +408,26 @@ export function Werewolves({
                 </motion.div>
               </>
             )}
+            <ScoreDecision
+              status={room.scoreStatus}
+              isHost={isHost}
+              sendEvent={sendEvent}
+            />
             {isHost && (
               <Button
                 variant="moon"
                 size="xl"
+                disabled={room.scoreStatus === "pending"}
                 onClick={() => sendEvent("next_game")}
               >
                 {t("werewolves.nextGame")}
               </Button>
             )}
-            <HostLobbyButton isHost={isHost} onClick={backToLobby} />
+            <HostLobbyButton
+              isHost={isHost}
+              onClick={backToLobby}
+              disabled={room.scoreStatus === "pending"}
+            />
           </>
         )}
       </div>

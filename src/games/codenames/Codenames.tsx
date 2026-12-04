@@ -4,7 +4,12 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { CodenamesView } from "@/lib/protocol";
-import { Confetti, HostLobbyButton, type GameProps } from "../common";
+import {
+  Confetti,
+  HostLobbyButton,
+  ScoreDecision,
+  type GameProps,
+} from "../common";
 import { Setup } from "./Setup";
 import { Board } from "./Board";
 import { cn } from "@/lib/utils";
@@ -24,7 +29,7 @@ function Countdown({ endsAt }: { endsAt: number }) {
 }
 
 export function Codenames(props: GameProps<CodenamesView>) {
-  const { view, sendEvent, isHost, backToLobby } = props;
+  const { view, room, sendEvent, isHost, backToLobby } = props;
   const { t } = useTranslation();
   const [clueText, setClueText] = useState("");
   const [clueNumber, setClueNumber] = useState("1");
@@ -214,7 +219,16 @@ export function Codenames(props: GameProps<CodenamesView>) {
           >
             {t("codenames.wins", { team: team(view.winner) })}
           </motion.div>
-          <HostLobbyButton isHost={isHost} onClick={backToLobby} />
+          <ScoreDecision
+            status={room.scoreStatus}
+            isHost={isHost}
+            sendEvent={sendEvent}
+          />
+          <HostLobbyButton
+            isHost={isHost}
+            onClick={backToLobby}
+            disabled={room.scoreStatus === "pending"}
+          />
         </>
       )}
     </div>

@@ -26,6 +26,17 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 
+  it("matches the scores page and includes localized leaderboard labels", () => {
+    const router = createRouter({
+      routeTree,
+      context: { queryClient: new QueryClient() },
+    });
+
+    expect(router.matchRoutes("/scores").at(-1)?.routeId).toBe("/scores");
+    expect(i18n.t("scores.title", { lng: "en" })).toBe("Player rankings");
+    expect(i18n.t("scores.title", { lng: "ar" })).toBe("ترتيب اللاعبين");
+  });
+
   it("accepts valid guest access codes from room-link search parameters", () => {
     expect(validateRoomSearch({ guest: "abcd2345" })).toEqual({
       guest: "ABCD2345",
