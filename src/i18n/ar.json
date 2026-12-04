@@ -181,6 +181,7 @@
     "voter": "اللاعب",
     "votedFor": "صوّت لـ",
     "noVote": "لم يصوّت",
+    "viewRole": "عرض بطاقة دور {{role}}",
     "bodyguardProtected": "محميّ بتصويت الحارس الشخصي",
     "won": "الفائزون: {{team}}",
     "nextGame": "لعبة جديدة",

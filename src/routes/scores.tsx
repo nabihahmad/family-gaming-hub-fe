@@ -24,6 +24,7 @@ type GameFilter = "all" | ScoredGameId;
 type SideFilter = "all" | Extract<ScoredSide, "village" | "werewolves" | "tanner">;
 
 export const Route = createFileRoute("/scores")({
+  validateSearch: validateScoresSearch,
   head: () => ({
     meta: [
       { title: "Scores — Family Games" },
@@ -33,8 +34,18 @@ export const Route = createFileRoute("/scores")({
   component: Scores,
 });
 
+export function validateScoresSearch(search: Record<string, unknown>) {
+  return {
+    room:
+      typeof search.room === "string" && /^[A-HJ-NP-Z2-9]{4}$/i.test(search.room)
+        ? search.room.toUpperCase()
+        : undefined,
+  };
+}
+
 function Scores() {
   const { t, i18n } = useTranslation();
+  const { room } = Route.useSearch();
   useDocumentLang(i18n.language);
   const [game, setGame] = useState<GameFilter>("all");
   const [side, setSide] = useState<SideFilter>("all");
@@ -66,10 +77,17 @@ function Scores() {
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-6 px-4 py-6 sm:px-6">
       <header className="flex items-center justify-between gap-4">
         <Button variant="ghost" asChild>
-          <Link to="/">
-            <ArrowLeft className="me-2 h-4 w-4" />
-            {t("scores.back")}
-          </Link>
+          {room ? (
+            <Link to="/r/$code" params={{ code: room }}>
+              <ArrowLeft className="me-2 h-4 w-4" />
+              {t("scores.back")}
+            </Link>
+          ) : (
+            <Link to="/">
+              <ArrowLeft className="me-2 h-4 w-4" />
+              {t("scores.back")}
+            </Link>
+          )}
         </Button>
       </header>
       <Card>

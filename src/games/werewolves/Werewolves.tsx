@@ -25,6 +25,7 @@ import {
   type GameProps,
 } from "../common";
 import { RoleBack, RoleFace } from "./RoleCard";
+import { AvailableRoles } from "./AvailableRoles";
 import { NightPrompt } from "./NightPrompt";
 import { cn } from "@/lib/utils";
 import { VillageIdiotSeatingDialog } from "./VillageIdiotSeatingDialog";
@@ -138,32 +139,7 @@ export function Werewolves({
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-6 px-5 py-8">
         {(view.phase === "day" || view.phase === "vote") &&
           availableRoles.length > 0 && (
-            <div className="flex w-full flex-wrap justify-center gap-2">
-              {availableRoles.map(({ role, count }) => {
-                const name = t(`roles.${role}.name`);
-                return (
-                  <div
-                    key={role}
-                    className="relative h-10 w-10"
-                    title={count > 1 ? `${name} (${count})` : name}
-                  >
-                    <img
-                      src={`/roles/${role}.webp`}
-                      alt={count > 1 ? `${name} (${count})` : name}
-                      className="h-full w-full rounded-full border-2 border-moon/50 object-cover shadow"
-                    />
-                    {count > 1 && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-moon px-1 text-[10px] font-bold text-background shadow"
-                      >
-                        {count}
-                      </span>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+            <AvailableRoles roles={availableRoles} />
           )}
         {(view.phase === "day" || view.phase === "vote") &&
           availableRoles.some(({ role }) => role === "villageidiot") && (

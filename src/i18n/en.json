@@ -184,6 +184,7 @@
     "voter": "Player",
     "votedFor": "Voted for",
     "noVote": "Did not vote",
+    "viewRole": "View {{role}} role card",
     "bodyguardProtected": "Protected by the Bodyguard's vote",
     "won": "Winner(s): {{team}}",
     "nextGame": "Next game",

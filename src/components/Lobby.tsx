@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { AnimatePresence, LayoutGroup } from "framer-motion";
+import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Copy, QrCode } from "lucide-react";
+import { Copy, QrCode, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GAME_IDS, type GameId, type GameOptions, type RoomState } from "@/lib/protocol";
 import { useRoomStore } from "@/store/roomStore";
@@ -56,6 +57,13 @@ export function Lobby({
         </div>
       </header>
       <ConnectionBadge />
+
+      <Button variant="outline" className="w-full justify-start" asChild>
+        <Link to="/scores" search={{ room: room.code }}>
+          <Trophy aria-hidden="true" />
+          {t("scores.title")}
+        </Link>
+      </Button>
 
       <section>
         <h2 className="mb-2 text-sm font-semibold text-muted-foreground">{t("lobby.players")} · {room.players.length}</h2>
