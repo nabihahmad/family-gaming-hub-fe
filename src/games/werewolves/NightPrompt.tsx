@@ -20,6 +20,12 @@ export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
   const max = opts?.max ?? DEFAULT_MAX[prompt.kind] ?? 1;
   const min = opts?.min ?? 1;
   const witchExchange = prompt.kind === "witch" && prompt.step === "exchange";
+  const witchPeekedCard = witchExchange
+    ? prompt.reveal?.find((card) => card.target.startsWith("center-"))
+    : undefined;
+  const witchPeekedCenter = witchPeekedCard
+    ? Number(witchPeekedCard.target.slice("center-".length)) + 1
+    : undefined;
   const directions = opts?.directions ?? [];
   const isCenter = (s: string) => s.startsWith("center-");
   const toggle = (id: string) => setSel((s) => {
@@ -50,6 +56,20 @@ export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
       {myRole && <div className="h-44 w-32"><RoleFace role={myRole} compact /></div>}
       <h2 className="text-2xl font-bold text-moon">{t("werewolves.yourTurn")}</h2>
       <p className="max-w-xs text-center text-muted-foreground">{t(`werewolves.prompt.${promptKey}`)}</p>
+      {witchPeekedCard && (
+        <section
+          aria-labelledby="witch-peeked-card-title"
+          aria-live="polite"
+          className="flex w-full flex-col items-center gap-3 rounded-2xl border border-moon/40 bg-card p-4"
+        >
+          <h3 id="witch-peeked-card-title" className="text-center font-semibold">
+            {t("werewolves.witchPeekedCard", { n: witchPeekedCenter })}
+          </h3>
+          <div className="h-64 w-48">
+            <RoleFace role={witchPeekedCard.role} />
+          </div>
+        </section>
+      )}
       {prompt.info && prompt.info.length > 0 && (
         <ul className="flex flex-wrap justify-center gap-2">
           {prompt.info.map((id) => <li key={id} className="rounded-full bg-card px-3 py-1 font-semibold"><bdi>{players.find((p) => p.id === id)?.name ?? id}</bdi></li>)}

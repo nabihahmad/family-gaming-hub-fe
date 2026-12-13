@@ -192,6 +192,7 @@
     "killed": "Killed",
     "nightResults": "Your night discoveries",
     "noNightResults": "You made no discoveries during the night.",
+    "witchPeekedCard": "You peeked at center {{n}}",
     "winnerSeparator": " and ",
     "prompt": {
       "sentinel": "Place your protection token on a player's card. No one can reveal or change that card this night.",
