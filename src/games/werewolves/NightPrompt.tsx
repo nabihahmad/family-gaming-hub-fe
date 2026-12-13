@@ -23,6 +23,10 @@ export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
   const witchPeekedCard = witchExchange
     ? prompt.reveal?.find((card) => card.target.startsWith("center-"))
     : undefined;
+  const investigatorPeekedCards = prompt.kind === "paranormalinvestigator" ? prompt.reveal ?? [] : [];
+  const investigatorDone =
+    prompt.kind === "paranormalinvestigator" &&
+    (prompt.step === "done" || prompt.step === "transformed");
   const witchPeekedCenter = witchPeekedCard
     ? Number(witchPeekedCard.target.slice("center-".length)) + 1
     : undefined;
@@ -47,6 +51,14 @@ export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
           : prompt.step === "done"
             ? "witchDone"
             : "witchPeek"
+        : prompt.kind === "paranormalinvestigator"
+          ? prompt.step === "second"
+            ? "paranormalInvestigatorAgain"
+            : prompt.step === "transformed"
+              ? "paranormalInvestigatorTransformed"
+              : prompt.step === "done"
+                ? "paranormalInvestigatorDone"
+                : "paranormalInvestigator"
         : i18n.exists(`werewolves.prompt.${prompt.kind}`)
           ? prompt.kind
           : "generic";
@@ -67,6 +79,29 @@ export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
           </h3>
           <div className="h-64 w-48">
             <RoleFace role={witchPeekedCard.role} />
+          </div>
+        </section>
+      )}
+      {investigatorPeekedCards.length > 0 && (
+        <section
+          aria-labelledby="paranormal-investigator-peeked-title"
+          aria-live="polite"
+          className="flex w-full flex-col items-center gap-3 rounded-2xl border border-moon/40 bg-card p-4"
+        >
+          <h3 id="paranormal-investigator-peeked-title" className="text-center font-semibold">
+            {t("werewolves.paranormalInvestigatorPeeked")}
+          </h3>
+          <div className="flex flex-wrap justify-center gap-3">
+            {investigatorPeekedCards.map(({ target, role }) => (
+              <div key={target} className="flex flex-col items-center gap-2">
+                <span className="text-sm font-medium">
+                  <bdi>{players.find((player) => player.id === target)?.name ?? target}</bdi>
+                </span>
+                <div className="h-52 w-36">
+                  <RoleFace role={role} />
+                </div>
+              </div>
+            ))}
           </div>
         </section>
       )}
@@ -127,10 +162,24 @@ export function NightPrompt({ prompt, myRole, players, meId, onSubmit }: {
           })}
         </div>
       )}
-      {!prompt.result && hasChoices && directions.length === 0 && (
-        <Button variant="moon" size="xl" disabled={sel.length < min} onClick={() => onSubmit(sel)}>{t("common.confirm")}</Button>
+      {!prompt.result && !investigatorDone && hasChoices && directions.length === 0 && (
+        <Button variant="moon" size="xl" disabled={sel.length < min} onClick={() => onSubmit(sel)}>
+          {prompt.kind === "paranormalinvestigator" && sel.length === 0
+            ? t("werewolves.stopInvestigating")
+            : t("common.confirm")}
+        </Button>
       )}
-      {!prompt.result && !hasChoices && <Button variant="moon" size="xl" onClick={() => onSubmit([])}>{t("werewolves.gotIt")}</Button>}
+      {!prompt.result && !investigatorDone && !hasChoices && (
+        <Button
+          variant="moon"
+          size="xl"
+          onClick={() => onSubmit([])}
+        >
+          {prompt.kind === "paranormalinvestigator"
+            ? t("werewolves.stopInvestigating")
+            : t("werewolves.gotIt")}
+        </Button>
+      )}
     </div>
   );
 }

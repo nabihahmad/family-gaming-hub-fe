@@ -161,6 +161,7 @@
   "werewolves": {
     "yourRole": "Your role",
     "gotIt": "Got it",
+    "stopInvestigating": "Stop investigating",
     "waitingOthers": "Waiting for everyone…",
     "night": "Night falls…",
     "closeEyes": "Close your eyes",
@@ -193,6 +194,7 @@
     "nightResults": "Your night discoveries",
     "noNightResults": "You made no discoveries during the night.",
     "witchPeekedCard": "You peeked at center {{n}}",
+    "paranormalInvestigatorPeeked": "Cards you inspected",
     "winnerSeparator": " and ",
     "prompt": {
       "sentinel": "Place your protection token on a player's card. No one can reveal or change that card this night.",
@@ -200,6 +202,10 @@
       "minion": "These are the werewolves.",
       "mason": "This is the other mason.",
       "seer": "Look at one player's card, or two center cards.",
+      "paranormalInvestigator": "Inspect up to two other players, one at a time. You may stop at any time. If you see a Werewolf or Tanner, stop and become that role. The Minion does not trigger a transformation.",
+      "paranormalInvestigatorAgain": "That card was not a Werewolf or Tanner. Inspect one more player or stop.",
+      "paranormalInvestigatorTransformed": "Your investigation is over. You became the role you found.",
+      "paranormalInvestigatorDone": "Your investigation is over.",
       "robber": "Pick a player to swap with.",
       "witchPeek": "You may peek at one center card. If you do, you must exchange it with any player, including yourself. Confirm with none selected to skip.",
       "witchExchange": "Choose any player, including yourself, to exchange with the revealed center card.",
@@ -240,6 +246,10 @@
     "seer": {
       "name": "Seer",
       "description": "See one player's card or two center cards."
+    },
+    "paranormalinvestigator": {
+      "name": "Paranormal Investigator",
+      "description": "Privately inspect up to two other players, one at a time. If you see a Werewolf or Tanner, you become that role. A Minion does not trigger a transformation."
     },
     "robber": {
       "name": "Robber",

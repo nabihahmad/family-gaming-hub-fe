@@ -75,6 +75,7 @@ export const ROLE_IDS = [
   "minion",
   "mason",
   "seer",
+  "paranormalinvestigator",
   "robber",
   "witch",
   "alphawolf",
@@ -93,7 +94,7 @@ export type RoleId = (typeof ROLE_IDS)[number];
 /** Provisional: the backend will finalize this type. Every field is optional on purpose. */
 export interface WerewolvesPrompt {
   kind: string;
-  step?: "peek" | "exchange" | "done" | undefined;
+  step?: "peek" | "exchange" | "first" | "second" | "transformed" | "done" | undefined;
   options?: {
     players?: string[] | undefined;
     center?: number | undefined;

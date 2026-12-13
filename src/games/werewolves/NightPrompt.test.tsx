@@ -59,4 +59,58 @@ describe("NightPrompt", () => {
     expect(screen.queryByRole("heading", { name: /peeked at center/i })).toBeNull();
     expect(within(screen.getByRole("button", { name: /center 1/i })).getByText("Center 1")).toBeInTheDocument();
   });
+
+  it("shows prior Paranormal Investigator discoveries while offering a second inspection", () => {
+    const onSubmit = vi.fn();
+    render(
+      <NightPrompt
+        prompt={{
+          kind: "paranormalinvestigator",
+          step: "second",
+          options: { players: ["p3"], min: 0, max: 1 },
+          reveal: [{ target: "p2", role: "villager" }],
+        }}
+        myRole="paranormalinvestigator"
+        players={[
+          { id: "p2", name: "Two", connected: true },
+          { id: "p3", name: "Three", connected: true },
+        ]}
+        meId="p1"
+        onSubmit={onSubmit}
+      />,
+    );
+
+    const discoveries = screen.getByRole("region", {
+      name: "Cards you inspected",
+    });
+    expect(within(discoveries).getByText("Two")).toBeInTheDocument();
+    expect(within(discoveries).getByAltText("Villager")).toBeInTheDocument();
+    expect(
+      screen.getByText("That card was not a Werewolf or Tanner. Inspect one more player or stop."),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Three$/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+    expect(onSubmit).toHaveBeenCalledWith(["p3"]);
+  });
+
+  it("lets the Paranormal Investigator stop without selecting a player", () => {
+    const onSubmit = vi.fn();
+    render(
+      <NightPrompt
+        prompt={{
+          kind: "paranormalinvestigator",
+          step: "first",
+          options: { players: ["p2"], min: 0, max: 1 },
+        }}
+        myRole="paranormalinvestigator"
+        players={[{ id: "p2", name: "Two", connected: true }]}
+        meId="p1"
+        onSubmit={onSubmit}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Stop investigating" }));
+    expect(onSubmit).toHaveBeenCalledWith([]);
+  });
 });
