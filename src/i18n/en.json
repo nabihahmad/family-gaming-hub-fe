@@ -187,6 +187,7 @@
     "noVote": "Did not vote",
     "viewRole": "View {{role}} role card",
     "bodyguardProtected": "Protected by the Bodyguard's vote",
+    "downloadAuditLog": "Download game log",
     "won": "Winner(s): {{team}}",
     "nextGame": "Next game",
     "startVote": "End discussion and start vote",

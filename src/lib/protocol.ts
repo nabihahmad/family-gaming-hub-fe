@@ -110,6 +110,48 @@ export interface WerewolvesPrivateResult {
   kind: RoleId;
   cards: { target: string; role: RoleId }[];
 }
+export interface WerewolvesAuditLog {
+  formatVersion: 1;
+  game: "werewolves";
+  startedAt: number;
+  endedAt?: number;
+  players: { id: string; name: string }[];
+  initialDeal: {
+    playerCards: Record<string, RoleId>;
+    centerCards: RoleId[];
+    alphaBonusCard?: RoleId;
+  };
+  events: {
+    at: number;
+    phase: "night" | "vote" | "result";
+    action: string;
+    actorId?: string;
+    role?: RoleId;
+    actorInitialRole?: RoleId;
+    targets?: string[];
+    targetId?: string;
+    direction?: "left" | "right";
+    revealed?: { targetId: string; role: RoleId }[];
+    observed?: { playerId: string; role: RoleId }[];
+    changes?: {
+      location:
+        | { kind: "player"; id: string }
+        | { kind: "center"; index: number }
+        | { kind: "alpha_bonus" };
+      from: RoleId;
+      to: RoleId;
+    }[];
+    reason?: string;
+    votes?: Record<string, string>;
+    voteCounts?: Record<string, number>;
+    finalPlayerCards?: Record<string, RoleId>;
+    finalCenterCards?: RoleId[];
+    finalAlphaBonusCard?: RoleId;
+    dead?: string[];
+    winners?: ("village" | "werewolf" | "tanner")[];
+    protectedTarget?: string;
+  }[];
+}
 export interface WerewolvesView {
   phase: "role_reveal" | "night" | "day" | "vote" | "result";
   lang: Lang;
@@ -129,6 +171,7 @@ export interface WerewolvesView {
     winners: string[];
     protectedTarget?: string | undefined;
   };
+  auditLog?: WerewolvesAuditLog | undefined;
 }
 
 export type GameView =

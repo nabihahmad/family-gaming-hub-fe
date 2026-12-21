@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { Moon, ShieldCheck, Sun } from "lucide-react";
+import { Download, Moon, ShieldCheck, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -15,6 +15,7 @@ import { HoldReveal } from "@/components/HoldReveal";
 import { FlipCard } from "@/components/FlipCard";
 import type {
   Player,
+  WerewolvesAuditLog,
   WerewolvesPrivateResult,
   WerewolvesView,
 } from "@/lib/protocol";
@@ -119,6 +120,23 @@ function NightResults({
       />
     </section>
   );
+}
+
+function downloadAuditLog(roomCode: string, auditLog: WerewolvesAuditLog) {
+  const blob = new Blob([JSON.stringify(auditLog, null, 2)], {
+    type: "application/json",
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  const timestamp = new Date(auditLog.endedAt ?? Date.now())
+    .toISOString()
+    .replace(/[:.]/g, "-");
+  link.href = url;
+  link.download = `werewolves-${roomCode}-${timestamp}.json`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
 export function Werewolves({
@@ -383,6 +401,16 @@ export function Werewolves({
                   })}
                 </motion.div>
               </>
+            )}
+            {isHost && view.auditLog && (
+              <Button
+                variant="outline"
+                size="touch"
+                onClick={() => downloadAuditLog(room.code, view.auditLog!)}
+              >
+                <Download aria-hidden="true" />
+                {t("werewolves.downloadAuditLog")}
+              </Button>
             )}
             <ScoreDecision
               status={room.scoreStatus}

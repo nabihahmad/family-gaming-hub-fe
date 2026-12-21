@@ -184,6 +184,7 @@
     "noVote": "لم يصوّت",
     "viewRole": "عرض بطاقة دور {{role}}",
     "bodyguardProtected": "محميّ بتصويت الحارس الشخصي",
+    "downloadAuditLog": "تنزيل سجل اللعبة",
     "won": "الفائزون: {{team}}",
     "nextGame": "لعبة جديدة",
     "startVote": "إنهاء النقاش وبدء التصويت",
